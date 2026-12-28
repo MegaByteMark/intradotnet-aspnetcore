@@ -25,7 +25,7 @@ dotnet add package IntraDotNet.AspNetCore
 
 To use the Windows Impersonation Middleware, add it to the middleware pipeline in the Program.cs file:
 ```csharp
-using IntraDotNet.AspNetCore.Middleware;
+using IntraDotNet.AspNetCore.DependencyInjection;
 using Microsoft.AspNetCore.Builder;
 using Microsoft.Extensions.DependencyInjection;
 using IntraDotNet.AspNetCore.DependencyInjection;
