@@ -27,8 +27,9 @@
         /// <returns>A task that represents the completion of request processing.</returns>
         public async Task InvokeAsync(HttpContext context)
         {
-            if (context != null
-            && context.User != null
+            ArgumentNullException.ThrowIfNull(context);
+
+            if (context.User != null
             && context.User.Identity is WindowsIdentity windowsIdentity)
             {
                 // Suppress CA1416 warning
