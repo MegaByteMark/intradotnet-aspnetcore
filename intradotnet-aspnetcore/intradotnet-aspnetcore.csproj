@@ -9,7 +9,7 @@
 
   <PropertyGroup>
     <PackageId>IntraDotNet.AspNetCore</PackageId>
-    <Version>1.0.5</Version>
+    <Version>1.0.6</Version>
     <Authors>MegaByteMark</Authors>
     <Description>ASP.NET Core polyfill for enabling Windows features when targeting a Windows intranet environment.</Description>
     <PackageTags>aspnet-core;dotnet-core;blazor;authentication;authorization;windows;intranet;security;middleware</PackageTags>
@@ -21,7 +21,7 @@
   </PropertyGroup>
 
   <ItemGroup>
-  	<FrameworkReference Include="Microsoft.AspNetCore.App" />
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
     <PackageReference Include="Microsoft.Extensions.Configuration.Binder" Version="11.0.1" />
     <PackageReference Include="System.DirectoryServices.AccountManagement" Version="11.0.1" />
   </ItemGroup>

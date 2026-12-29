@@ -28,7 +28,6 @@ To use the Windows Impersonation Middleware, add it to the middleware pipeline i
 using IntraDotNet.AspNetCore.DependencyInjection;
 using Microsoft.AspNetCore.Builder;
 using Microsoft.Extensions.DependencyInjection;
-using IntraDotNet.AspNetCore.DependencyInjection;
 using Microsoft.Extensions.Hosting;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -58,18 +57,20 @@ app.Run();
 
 ### Windows Group Membership Authorization
 
-To use Windows Group Membership Authorization, configure the authorization policies in the appsettings.json file and Startup.cs file:
+To use Windows Group Membership Authorization, configure the authorization policies in the appsettings.json file and Program.cs file:
 
 #### appsettings.json
 ```json
 {
   "Authorization": {
-    "Policies": [
-      {
-        "Name": "RequireWindowsGroup",
-        "AllowedGroups": [ "DomainName\\GroupName" ]
-      }
-    ]
+    "WindowsGroupMembershipAuthorization": {
+      "Policies": [
+        {
+          "Name": "RequireWindowsGroup",
+          "AllowedGroups": [ "DomainName\\GroupName" ]
+        }
+      ]
+    }
   }
 }
 ```
@@ -125,7 +126,7 @@ app.MapGet("/ping", (HttpContext httpContext) =>
 
 ## Contributing
 
-Contributions are welcome! Please open an issue or submit a pull request.
+Contributions are welcome! Please open an issue or submit a pull request. See [CONTRIBUTING.md](CONTRIBUTING.md) for the release process and NuGet Trusted Publishing setup.
 
 ## License
 
