@@ -1,6 +1,5 @@
 ﻿using Microsoft.AspNetCore.Http;
 using NSubstitute;
-using System.Runtime.InteropServices;
 using System.Security.Claims;
 using System.Security.Principal;
 
@@ -11,20 +10,15 @@ namespace IntraDotNet.AspNetCore.Middleware.Tests
         [Fact(Skip = "Cannot auth with LDAP in GitHub Actions")]
         public async Task InvokeAsync_WithWindowsIdentity_RunsImpersonated()
         {
-            //If the platform is not windows fail
-            if (!RuntimeInformation.IsOSPlatform(OSPlatform.Windows))
-            {
-                Assert.True(false);
-                return;
-            }
-
             // Arrange
             var next = Substitute.For<RequestDelegate>();
             var middleware = new WindowsImpersonationMiddleware(next);
 
             var context = Substitute.For<HttpContext>();
             var user = Substitute.For<ClaimsPrincipal>();
+#pragma warning disable CA1416 // WindowsIdentity is only supported on Windows; this test is skipped.
             var windowsIdentity = Substitute.For<WindowsIdentity>("SYSTEM");
+#pragma warning restore CA1416
 
             user.Identity.Returns(windowsIdentity);
             context.User.Returns(user);
@@ -39,13 +33,6 @@ namespace IntraDotNet.AspNetCore.Middleware.Tests
         [Fact]
         public async Task InvokeAsync_WithoutWindowsIdentity_CallsNext()
         {
-            //If the platform is not windows fail
-            if (!RuntimeInformation.IsOSPlatform(OSPlatform.Windows))
-            {
-                Assert.True(false);
-                return;
-            }
-
             // Arrange
             var next = Substitute.For<RequestDelegate>();
             var middleware = new WindowsImpersonationMiddleware(next);
@@ -67,13 +54,6 @@ namespace IntraDotNet.AspNetCore.Middleware.Tests
         [Fact]
         public async Task InvokeAsync_NullIdentity_CallsNext()
         {
-            //If the platform is not windows fail
-            if (!RuntimeInformation.IsOSPlatform(OSPlatform.Windows))
-            {
-                Assert.True(false);
-                return;
-            }
-
             // Arrange
             var next = Substitute.For<RequestDelegate>();
             var middleware = new WindowsImpersonationMiddleware(next);
@@ -91,16 +71,9 @@ namespace IntraDotNet.AspNetCore.Middleware.Tests
             await next.Received(1).Invoke(context);
         }
 
-       [Fact]
+        [Fact]
         public async Task InvokeAsync_NullUser_CallsNext()
         {
-            //If the platform is not windows fail
-            if (!RuntimeInformation.IsOSPlatform(OSPlatform.Windows))
-            {
-                Assert.True(false);
-                return;
-            }
-
             // Arrange
             var next = Substitute.For<RequestDelegate>();
             var middleware = new WindowsImpersonationMiddleware(next);
